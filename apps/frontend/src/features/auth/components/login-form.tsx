@@ -8,12 +8,12 @@ import { useZodForm } from '@/lib/forms/use-zod-form';
 import { useLogin } from '../apis/auth.queries';
 import { type LoginInput, loginSchema } from '../types/auth.schemas';
 
-/** Seeded by `pnpm seed` (dev only; the seeder refuses to run in production). */
+/** Seeded by `pnpm seed` (the seeder refuses to run in production). */
 const DEMO_ACCOUNTS = [
-  { label: 'Admin', email: 'admin@flyers.dev' },
-  { label: 'Member', email: 'member@flyers.dev' },
+  { label: 'Admin', email: env.demoAdminEmail },
+  { label: 'Member', email: env.demoMemberEmail },
 ] as const;
-const DEMO_PASSWORD = 'Passw0rd!';
+const DEMO_PASSWORD = env.demoPassword;
 
 export function LoginForm() {
   const navigate = useNavigate();
@@ -65,11 +65,19 @@ export function LoginForm() {
         <Button type="submit" size="lg" className="mt-2 w-full" loading={login.isPending}>
           Sign in
         </Button>
-        {env.isDev && (
-          <div className="mt-4 flex flex-col gap-2 border-t pt-4">
-            <p className="text-small text-ink-subtle">
-              Fill a demo account <span className="font-mono text-code">({DEMO_PASSWORD})</span>
-            </p>
+        {env.showDemoCredentials && (
+          <div className="mt-4 flex flex-col gap-3 border-t pt-4">
+            <div className="flex flex-col gap-1 text-small text-ink-subtle">
+              <p className="font-medium text-ink">Demo credentials</p>
+              {DEMO_ACCOUNTS.map(({ label, email }) => (
+                <p key={email}>
+                  {label}: <span className="font-mono text-code">{email}</span>
+                </p>
+              ))}
+              <p>
+                Password: <span className="font-mono text-code">{DEMO_PASSWORD}</span>
+              </p>
+            </div>
             <div className="grid grid-cols-2 gap-2">
               {DEMO_ACCOUNTS.map(({ label, email }) => (
                 <Button
@@ -80,7 +88,7 @@ export function LoginForm() {
                   title={email}
                   onClick={() => fillDemo(email)}
                 >
-                  {label}
+                  Use {label}
                 </Button>
               ))}
             </div>
