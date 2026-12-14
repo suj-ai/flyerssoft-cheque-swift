@@ -3,6 +3,7 @@ import axios, { type AxiosRequestConfig } from 'axios';
 import { env } from '@/configs/env';
 import { session } from '@/lib/auth/session-store';
 import { toApiError } from './api-error';
+import { mockAdapter } from './mock-api';
 
 /** Endpoints whose 401 means "wrong credentials", not "session expired". */
 const AUTH_ENDPOINTS = ['/auth/login', '/auth/register'];
@@ -11,6 +12,7 @@ export const httpClient = axios.create({
   baseURL: env.apiBaseUrl,
   timeout: 20_000,
   headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+  ...(env.apiMock && { adapter: mockAdapter }),
 });
 
 httpClient.interceptors.request.use((config) => {

@@ -5,6 +5,7 @@ const defaultDemoPassword = 'Passw0rd!';
 const envSchema = z.object({
   VITE_API_BASE_URL: z.string().min(1).default('/api/v1'),
   VITE_APP_NAME: z.string().min(1).default('Cheque Swift'),
+  VITE_API_MOCK: z.enum(['true', 'false']).default('false'),
   VITE_SHOW_DEMO_ACCOUNTS: z.enum(['true', 'false']).default('false'),
   VITE_DEMO_ADMIN_EMAIL: z.string().email().default('admin@flyers.dev'),
   VITE_DEMO_MEMBER_EMAIL: z.string().email().default('member@flyers.dev'),
@@ -31,6 +32,8 @@ const demoPassword =
 export const env = {
   apiBaseUrl: parsed.data.VITE_API_BASE_URL,
   appName: parsed.data.VITE_APP_NAME,
+  /** Serve the API from an in-browser mock (static prototype deploys with no backend). */
+  apiMock: parsed.data.VITE_API_MOCK === 'true',
   showDemoCredentials: parsed.data.DEV || parsed.data.VITE_SHOW_DEMO_ACCOUNTS === 'true',
   demoAdminEmail: parsed.data.VITE_DEMO_ADMIN_EMAIL,
   demoMemberEmail: parsed.data.VITE_DEMO_MEMBER_EMAIL,
