@@ -1,0 +1,613 @@
+/*
+ * Cheque Swift design system → CSS variables → Tailwind v4 theme → shadcn/ui.
+ *
+ * World: a warm off-white canvas the nav sits on, the page on an inset panel above it, hairline
+ * precision, an aubergine brand plate beside sign-in, and one violet (tuned to
+ * the Flyers Soft wing) for the primary action, focus, selection and the verified seal.
+ * Light ("Linen") is the primary theme; dark ("Aubergine night") is the equal alternate.
+ * See DESIGN_GUIDELINES.md.
+ *
+ * This is the ONLY file allowed to contain raw colour, shadow or easing values.
+ * Components use Tailwind utilities built from these tokens (bg-surface-raised, text-ink-muted,
+ * shadow-elevation-1, ease-out-expo, text-h2 …), never hex codes or inline styles.
+ */
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Fonts (variable, SIL OFL, self-hosted) ───────────────────────────────── */
+/* Mona Sans: one family for the whole UI. Width axis (75–125) widens figures for amounts. */
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('../assets/fonts/mona-sans-latin.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Mona Sans';
+  src: url('../assets/fonts/mona-sans-latin-ext.woff2') format('woff2');
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: swap;
+  /* Includes ₹ (U+20B9) */
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+/* JetBrains Mono: identifiers only (cheque numbers, MICR lines, request IDs). */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-latin-ext.woff2') format('woff2');
+  font-weight: 400 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* Caveat: handwriting on synthetic cheque scans only (payee, amounts, signature). Never UI text. */
+@font-face {
+  font-family: 'Caveat';
+  src: url('../assets/fonts/caveat-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Caveat';
+  src: url('../assets/fonts/caveat-latin-ext.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* ─── Brand palette (theme-independent) ────────────────────────────────────── */
+:root {
+  /* Aubergine: the side navigation */
+  --plum-950: #140c1c;
+  --plum-900: #1b1225;
+  --plum-850: #21162d;
+  --plum-800: #2b1d3a;
+  --plum-700: #3a2850;
+  --plum-600: #4d3768;
+
+  /* Violet: tuned to the Flyers Soft wing. Primary action, focus, selection, the verified seal. */
+  --violet-800: #4f1689;
+  --violet-700: #5c1aa0;
+  --violet-600: #6a1fb8; /* Cheque Swift violet */
+  --violet-500: #7b2fd0;
+  --violet-400: #a77be8;
+  --violet-300: #c7a9f2;
+  --violet-200: #e3d4f8;
+  --violet-100: #f2eafc;
+  --violet-50: #f9f5fe;
+
+  /* Off-white */
+  --linen-50: #fcfbf9;
+  --linen-100: #f7f6f3;
+  --linen-200: #eeebe6;
+
+  --logo-wing-start: #a329cd; /* logo only */
+  --logo-wing-end: #7700c7; /* logo only */
+
+  /*
+   * Cheque scans: a captured image keeps its own colours in both themes (a scan never inverts).
+   * Used only by the cheque image renderer and its flag overlays.
+   */
+  --scan-backdrop: #1d1a21; /* scanner bed around the paper */
+  --scan-paper: #e6edf3; /* security-tinted cheque stock */
+  --scan-tint: #d3dee8; /* guilloche and field boxes */
+  --scan-print: #5b6b7d; /* pre-printed labels */
+  --scan-print-strong: #2c3a4b;
+  --scan-pen: #1f3a8a; /* blue-black handwriting */
+  --scan-pen-alt: #0f0f12; /* a second, black ink */
+  --scan-whiteout: #fbfbf7; /* correction fluid */
+  --scan-sticker: #f3cf47;
+  --scan-crease: rgb(40 36 48 / 0.55);
+  --scan-flag: #d1352b; /* flagged region outline on the scan */
+  --scan-caution: #c98a12; /* low-confidence region outline */
+
+  /* Motion (Emil Kowalski's standards: .claude/skills/review-animations/STANDARDS.md) */
+  --duration-press: 160ms; /* button press feedback */
+  --duration-ui: 150ms; /* hover / colour */
+  --duration-state: 200ms; /* dropdowns, selects, tooltips */
+  --duration-dialog: 250ms; /* modals */
+  --duration-drawer: 400ms; /* side sheets */
+  --duration-enter: 300ms; /* rare section entrances */
+  --loader-delay: 200ms;
+}
+
+/* Linen — light theme, the primary theme (also usable as a nested `.light` section) */
+:root,
+.light {
+  color-scheme: light;
+  --surface-page: var(--linen-100);
+  --surface-raised: #ffffff;
+  --surface-sunken: var(--linen-200);
+  --surface-subtle: var(--linen-50); /* table headers, inspector wells */
+  --surface-well: #ffffff;
+  --surface-overlay: #ffffff;
+  --surface-hover: rgb(27 18 37 / 0.04);
+  --surface-selected: var(--violet-50);
+  --scrim: rgb(20 12 28 / 0.4);
+  --highlight: rgb(255 255 255 / 0.9);
+
+  /* Neutrals carry a faint plum tint so the whole screen reads as one family */
+  --ink: #1b1622;
+  --ink-muted: #554e5f;
+  --ink-subtle: #6c6577; /* ≥ 4.5:1 on linen-100 */
+
+  --line-hairline: rgb(27 18 37 / 0.08);
+  --line-strong: rgb(27 18 37 / 0.14);
+  --line-control: #8d8696; /* ≥ 3:1 against white and linen */
+
+  --action: var(--violet-600);
+  --action-hover: var(--violet-500);
+  --action-press: var(--violet-700);
+  --action-edge: var(--violet-800);
+  --action-sheen: rgb(255 255 255 / 0.2);
+  --action-glow: rgb(106 31 184 / 0.32);
+  --on-action: #ffffff;
+
+  --accent-text: var(--violet-600);
+  --accent-tint: var(--violet-100);
+  --accent-edge: var(--violet-200);
+  --focus-ring: var(--violet-500);
+
+  --success: #2f6b47;
+  --warning: #8a5a14;
+  --danger: #b0302a;
+  --info: #2f5c8a;
+
+  --elevation-0: 0 0 0 1px rgb(27 18 37 / 0.08);
+  --elevation-1:
+    0 0 0 1px rgb(27 18 37 / 0.07), 0 1px 2px rgb(27 18 37 / 0.04),
+    0 8px 24px -12px rgb(27 18 37 / 0.12);
+  --elevation-2:
+    0 0 0 1px rgb(27 18 37 / 0.08), 0 4px 8px -2px rgb(27 18 37 / 0.06),
+    0 24px 48px -12px rgb(27 18 37 / 0.24);
+
+  /* App shell canvas: the nav sits on it, the content panel floats above it */
+  --canvas: #efede8;
+
+  /* Brand panel: the aubergine plate beside sign-in, and tooltips. Never the app nav. */
+  --panel: var(--plum-850);
+  --panel-deep: var(--plum-900);
+  --panel-ink: #c9bfd6;
+  --panel-ink-muted: #8f84a0;
+  --panel-ink-strong: #f7f3fb;
+}
+
+/* Aubergine night — dark theme (set on <html class="dark">) */
+.dark {
+  color-scheme: dark;
+  --surface-page: #110c16;
+  --surface-raised: #18121f;
+  --surface-sunken: #201828;
+  --surface-subtle: #1c1523;
+  --surface-well: #140f19;
+  --surface-overlay: #1f1827;
+  --surface-hover: rgb(255 255 255 / 0.05);
+  --surface-selected: rgb(167 123 232 / 0.08);
+  --scrim: rgb(8 5 11 / 0.66);
+  --highlight: rgb(255 255 255 / 0.06);
+
+  --ink: #f5f2f8;
+  --ink-muted: #b0a8bb;
+  --ink-subtle: #938a9f;
+
+  --line-hairline: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.15);
+  --line-control: #6f6779;
+
+  --action: var(--violet-500);
+  --action-hover: #8a42dc;
+  --action-press: var(--violet-600);
+  --action-edge: rgb(255 255 255 / 0.12);
+  --action-sheen: rgb(255 255 255 / 0.22);
+  --action-glow: rgb(123 47 208 / 0.5);
+  --on-action: #ffffff;
+
+  --accent-text: var(--violet-300);
+  --accent-tint: rgb(167 123 232 / 0.14);
+  --accent-edge: rgb(167 123 232 / 0.32);
+  --focus-ring: var(--violet-400);
+
+  --success: #6fcf97;
+  --warning: #e0b15a;
+  --danger: #f08a7e;
+  --info: #8ab8ec;
+
+  --elevation-0: 0 0 0 1px rgb(255 255 255 / 0.08);
+  --elevation-1:
+    0 0 0 1px rgb(255 255 255 / 0.07), inset 0 1px 0 rgb(255 255 255 / 0.04),
+    0 2px 4px -2px rgb(0 0 0 / 0.5), 0 12px 24px -12px rgb(0 0 0 / 0.6);
+  --elevation-2:
+    0 0 0 1px rgb(255 255 255 / 0.1), inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 4px 8px -4px rgb(0 0 0 / 0.6), 0 24px 48px -16px rgb(0 0 0 / 0.7);
+
+  --canvas: #0a070d;
+
+  --panel: #160f1d;
+  --panel-deep: var(--plum-950);
+  --panel-ink: #c4bad0;
+  --panel-ink-muted: #85799a;
+  --panel-ink-strong: #f7f3fb;
+}
+
+/* ─── shadcn/ui semantic aliases → brand tokens ─────────────────────────────── */
+:root,
+.light,
+.dark {
+  --background: var(--surface-page);
+  --foreground: var(--ink);
+  --card: var(--surface-raised);
+  --card-foreground: var(--ink);
+  --popover: var(--surface-overlay);
+  --popover-foreground: var(--ink);
+  --primary: var(--action);
+  --primary-foreground: var(--on-action);
+  --secondary: var(--surface-sunken);
+  --secondary-foreground: var(--ink);
+  --muted: var(--surface-sunken);
+  --muted-foreground: var(--ink-muted);
+  --accent: var(--surface-hover);
+  --accent-foreground: var(--ink);
+  --destructive: var(--danger);
+  --border: var(--line-hairline);
+  --input: var(--line-control);
+  --ring: var(--focus-ring);
+  --radius: 12px;
+}
+
+/* ─── Tailwind theme ────────────────────────────────────────────────────────── */
+/* Remove Tailwind's default palette: only brand colours exist (bg-red-500 etc. will not compile). */
+@theme {
+  --color-*: initial;
+}
+
+@theme inline {
+  /* shadcn semantic colours */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand palette (rarely needed in feature code) */
+  --color-violet-800: var(--violet-800);
+  --color-violet-700: var(--violet-700);
+  --color-violet-600: var(--violet-600);
+  --color-violet-500: var(--violet-500);
+  --color-violet-400: var(--violet-400);
+  --color-violet-300: var(--violet-300);
+  --color-violet-200: var(--violet-200);
+  --color-violet-100: var(--violet-100);
+  --color-violet-50: var(--violet-50);
+  --color-plum-950: var(--plum-950);
+  --color-plum-900: var(--plum-900);
+  --color-plum-850: var(--plum-850);
+
+  /* Cheque scans (theme-independent; see --scan-* above) */
+  --color-scan-backdrop: var(--scan-backdrop);
+  --color-scan-paper: var(--scan-paper);
+  --color-scan-tint: var(--scan-tint);
+  --color-scan-print: var(--scan-print);
+  --color-scan-print-strong: var(--scan-print-strong);
+  --color-scan-pen: var(--scan-pen);
+  --color-scan-pen-alt: var(--scan-pen-alt);
+  --color-scan-whiteout: var(--scan-whiteout);
+  --color-scan-sticker: var(--scan-sticker);
+  --color-scan-crease: var(--scan-crease);
+  --color-scan-flag: var(--scan-flag);
+  --color-scan-caution: var(--scan-caution);
+
+  /* Semantic colours (prefer these) */
+  --color-surface-page: var(--surface-page);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-well: var(--surface-well);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-selected: var(--surface-selected);
+  --color-scrim: var(--scrim);
+  --color-highlight: var(--highlight);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-line-hairline: var(--line-hairline);
+  --color-line-strong: var(--line-strong);
+  --color-line-control: var(--line-control);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
+  --color-action-press: var(--action-press);
+  --color-on-action: var(--on-action);
+  --color-accent-text: var(--accent-text);
+  --color-accent-tint: var(--accent-tint);
+  --color-accent-edge: var(--accent-edge);
+  --color-focus-ring: var(--focus-ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --color-info: var(--info);
+
+  /* Side navigation */
+  --color-canvas: var(--canvas);
+  --color-panel: var(--panel);
+  --color-panel-deep: var(--panel-deep);
+  --color-panel-ink: var(--panel-ink);
+  --color-panel-ink-muted: var(--panel-ink-muted);
+  --color-panel-ink-strong: var(--panel-ink-strong);
+
+  /* Depth */
+  --shadow-elevation-0: var(--elevation-0);
+  --shadow-elevation-1: var(--elevation-1);
+  --shadow-elevation-2: var(--elevation-2);
+  --shadow-action:
+    inset 0 1px 0 var(--action-sheen), 0 0 0 1px var(--action-edge), 0 1px 2px rgb(27 18 37 / 0.2),
+    0 6px 16px -6px var(--action-glow);
+  --shadow-control: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(27 18 37 / 0.05);
+  --shadow-sheen: inset 0 1px 0 var(--highlight);
+  --shadow-well: 0 0 0 1px var(--line-control);
+  --shadow-halo: 0 0 0 1px var(--focus-ring), 0 0 0 4px var(--accent-tint);
+  --shadow-halo-danger:
+    0 0 0 1px var(--danger), 0 0 0 4px color-mix(in srgb, var(--danger) 16%, transparent);
+  /* Verified seal: a double struck rule, like a hallmark */
+  --shadow-seal:
+    inset 0 0 0 1px var(--violet-400), inset 0 0 0 3px var(--accent-tint),
+    inset 0 0 0 4px var(--accent-edge);
+}
+
+@theme {
+  /* Type families */
+  --font-sans: 'Mona Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-hand: 'Caveat', 'Bradley Hand', cursive; /* cheque scans only */
+
+  /* Type scale — Operate: fixed sizes, ~1.2 ratio. Each utility sets size, leading, tracking, weight. */
+  --text-display: 44px;
+  --text-display--line-height: 48px;
+  --text-display--letter-spacing: -0.03em;
+  --text-display--font-weight: 620;
+  --text-h1: 32px;
+  --text-h1--line-height: 38px;
+  --text-h1--letter-spacing: -0.026em;
+  --text-h1--font-weight: 620;
+  --text-h2: 26px;
+  --text-h2--line-height: 32px;
+  --text-h2--letter-spacing: -0.024em;
+  --text-h2--font-weight: 630;
+  --text-h3: 17px;
+  --text-h3--line-height: 24px;
+  --text-h3--letter-spacing: -0.012em;
+  --text-h3--font-weight: 600;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 24px;
+  --text-body: 14px;
+  --text-body--line-height: 21px;
+  --text-small: 13px;
+  --text-small--line-height: 20px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 500;
+  --text-metric: 28px;
+  --text-metric--line-height: 32px;
+  --text-metric--letter-spacing: -0.03em;
+  --text-metric--font-weight: 600;
+  --text-code: 12.5px;
+  --text-code--line-height: 20px;
+
+  /* Radius */
+  --radius-xs: 5px; /* kbd, counters */
+  --radius-sm: 8px; /* controls */
+  --radius-md: 12px; /* cards, panels */
+  --radius-lg: 16px; /* dialogs */
+  --radius-xl: 16px;
+
+  /* Easing — Emil Kowalski's curves. Never ease-in on UI. */
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1); /* enter / exit */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1); /* small UI changes */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); /* on-screen movement */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); /* sheets */
+
+  /* Animations */
+  --animate-skeleton-sweep: skeleton-sweep 1.6s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  --animate-orbit: orbit 700ms linear infinite;
+  --animate-core: core-breathe 900ms cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  --animate-fade-up: fade-up 300ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  --animate-delayed-in: delayed-in 150ms cubic-bezier(0.23, 1, 0.32, 1) 200ms both;
+  --animate-boot: boot 1.2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+
+  /* Boot hairline: scales most of the way, finishes when the route resolves */
+  @keyframes boot {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(0.85);
+    }
+  }
+  @keyframes skeleton-sweep {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes core-breathe {
+    0%,
+    100% {
+      transform: scale(0.8);
+      opacity: 0.7;
+    }
+    50% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  /* Inline loaders appear only if work is still pending after --loader-delay */
+  @keyframes delayed-in {
+    from {
+      opacity: 0;
+      filter: blur(2px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+}
+
+/* ─── Layout helpers ───────────────────────────────────────────────────────── */
+@utility container-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: max(clamp(16px, 3vw, 32px), env(safe-area-inset-left));
+}
+
+@utility prose-width {
+  max-width: 68ch;
+}
+
+/* Figures: tabular, slightly widened so amounts read like struck numerals */
+@utility figures {
+  font-variant-numeric: tabular-nums;
+  font-stretch: 106%;
+}
+
+/* ─── Base ─────────────────────────────────────────────────────────────────── */
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background font-sans text-body text-foreground antialiased;
+    min-height: 100dvh;
+    font-feature-settings: 'ss01' 0;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Brand focus: 2px violet outline with offset, on every interactive element */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  /* Iconography: lucide at 1.75px strokes */
+  .lucide {
+    stroke-width: 1.75;
+  }
+
+  ::selection {
+    background: var(--violet-200);
+    color: var(--plum-950);
+  }
+
+  input,
+  textarea {
+    caret-color: var(--focus-ring);
+  }
+
+  /* Theme switch: every surface changes in the same frame (see theme-store) */
+  .theme-switching,
+  .theme-switching * {
+    transition: none !important;
+  }
+
+  /* Quiet scrollbars that follow the theme */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--line-strong) transparent;
+  }
+
+  /*
+   * Reduced motion: fewer, gentler animations, not zero (Emil). Movement and scale go; short
+   * opacity and colour changes stay because they aid comprehension.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-property: opacity, color, background-color, border-color !important;
+      transition-duration: 120ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

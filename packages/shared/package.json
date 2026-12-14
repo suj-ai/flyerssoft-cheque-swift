@@ -1,0 +1,29 @@
+{
+  "name": "@flyers/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contracts shared by backend and frontend: API envelope types and the error code registry.",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0"
+  }
+}

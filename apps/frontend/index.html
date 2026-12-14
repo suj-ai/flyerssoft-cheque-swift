@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" class="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#F7F6F3" />
+    <title>Cheque Swift</title>
+    <script>
+      // Apply the saved theme before first paint (no flash). Linen (light) is the default.
+      try {
+        var theme = localStorage.getItem('flyers-theme');
+        if (theme === 'dark') document.documentElement.classList.replace('light', 'dark');
+      } catch (_) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
